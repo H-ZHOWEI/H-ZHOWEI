@@ -26,7 +26,7 @@
 
 | 软件 | 版本 | 下载 |
 |---|---|---|
-| 油迹星图（加油记录与油耗统计） | v1.20 | [GitHub Release](https://github.com/H-ZHOWEI/YouJiXingTu/releases/latest) |
+| 油迹星图（加油记录与油耗统计） | v1.22 | [GitHub Release](https://github.com/H-ZHOWEI/YouJiXingTu/releases/latest) |
 | 喵想联动（配套喵想奇记的手机端） | v1.8 | [GitHub Release](https://github.com/H-ZHOWEI/miaoxiang-link/releases/latest) |
 | 哔哩听 BiliListen（B站音乐播放器） | v1.24 | [GitHub Release](https://github.com/H-ZHOWEI/BiliListen/releases/latest) |
 
