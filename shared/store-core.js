@@ -179,6 +179,7 @@
       name: name,
       description: String(raw.description || raw.desc || raw['简介'] || '暂无简介').trim(),
       version: String(raw.version || raw['版本'] || '').trim(),
+      releaseDate: String(raw.release_date || raw.pub_date || raw['发布日期'] || '').trim(),
       platforms: platforms,
       category: String(raw.category || raw['分类'] || '其他').trim(),
       icon: String(raw.icon || raw['图标'] || '').trim(),
@@ -329,7 +330,7 @@
               release: release,
               download: resolveDownload(item, platform, release),
               version: (release && release.tag) || item.version || '',
-              displayUpdated: (release && release.published_at) || item.pushed_at || item.updated_at
+              displayUpdated: (release && release.published_at) || item.releaseDate || item.pushed_at || item.updated_at
             };
           }).map(function (entry) {
             return Object.assign({}, entry.item, {
