@@ -4,7 +4,7 @@
 
 **GitHub: H-ZHOWEI** · 喜欢做各种 Windows 小工具和 Android App
 
-[![Software Store](https://img.shields.io/badge/%F0%9F%9B%92%20%E6%88%91%E7%9A%84%E8%BD%AF%E4%BB%B6%E5%95%86%E5%BA%97-%E5%9C%A8%E7%BA%BF-4F7CFF?style=for-the-badge)](https://hzhowei-software-store.app.workbuddy.host/?sharecode=ADJT5UU6GV)
+[![Software Store](https://img.shields.io/badge/%F0%9F%9B%92%20%E6%88%91%E7%9A%84%E8%BD%AF%E4%BB%B6%E5%95%86%E5%BA%97-%E5%9C%A8%E7%BA%BF-4F7CFF?style=for-the-badge)](https://h-zhowei.github.io/H-ZHOWEI/)
 
 <br>
 
@@ -15,10 +15,10 @@
 
 | 平台 | 快速入口 | 包含 |
 |---|---|---|
-| 💻 **电脑端** | [打开电脑软件商店](https://hzhowei-software-store.app.workbuddy.host/pc/index.html?sharecode=ADJT5UU6GV) | 18 款 Windows 桌面软件，exe / msi / 仓库 dist 包 |
-| 📱 **手机版** | [打开手机软件商店](https://hzhowei-software-store.app.workbuddy.host/mobile/index.html?sharecode=ADJT5UU6GV) | 3 款 Android APP，优先从 GitHub Release 下载 apk |
+| 💻 **电脑端** | [打开电脑软件商店](https://h-zhowei.github.io/H-ZHOWEI/pc/index.html) | 18 款 Windows 桌面软件，exe / msi / 仓库 dist 包 |
+| 📱 **手机版** | [打开手机软件商店](https://h-zhowei.github.io/H-ZHOWEI/mobile/index.html) | 3 款 Android APP，优先从 GitHub Release 下载 apk |
 
-[👉 进入商店首页，自己选择平台](https://hzhowei-software-store.app.workbuddy.host/?sharecode=ADJT5UU6GV)
+[👉 进入商店首页，自己选择平台](https://h-zhowei.github.io/H-ZHOWEI/)
 
 <br>
 
@@ -35,7 +35,7 @@
 ## 💻 电脑软件
 
 包括「喵想奇记、实用工具、喵来提醒、喵数仓记、喵程智管、喵学跃进、图片查看器、一刻相册批量下载器、异色逮捕计划」等 18 款工具。  
-完整列表和更新版本请到 [电脑端商店](https://hzhowei-software-store.app.workbuddy.host/pc/index.html?sharecode=ADJT5UU6GV) 查看下载。
+完整列表和更新版本请到 [电脑端商店](https://h-zhowei.github.io/H-ZHOWEI/pc/index.html) 查看下载。
 
 <br>
 
