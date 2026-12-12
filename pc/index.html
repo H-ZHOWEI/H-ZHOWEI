@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>软件商店 · 电脑端</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">软</div>
+        <div class="brand-text">
+          <h1>软件商店</h1>
+          <p>H-ZHOWEI · 电脑端</p>
+        </div>
+      </div>
+
+      <div class="side-section">
+        <div class="side-title">软件分类</div>
+        <div id="categoryList" class="category-list"></div>
+      </div>
+
+      <div class="side-foot">
+        <div class="sync-note">
+          <span class="dot"></span>
+          每次打开自动同步 GitHub
+        </div>
+        <button id="tokenBtn" class="text-btn" type="button">GitHub Token 设置</button>
+        <div class="side-hint">私有仓库或高频访问时，可填个人 Token 提高配额</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="platform-note">仅显示电脑软件 · 手机 APP 已自动过滤</div>
+        <div class="top-actions">
+          <span id="statusText" class="status-text">准备同步…</span>
+          <button id="refreshBtn" class="primary-btn" type="button">刷新软件</button>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <h2>我的电脑软件</h2>
+          <p id="summary">正在读取仓库配置…</p>
+        </div>
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input id="searchInput" type="search" placeholder="搜索名称、简介或标签" autocomplete="off" />
+        </div>
+      </section>
+
+      <div class="toolbar">
+        <div id="resultCount" class="result-count"></div>
+        <label class="sort-label">
+          排序
+          <select id="sortSelect">
+            <option value="updated">最近更新</option>
+            <option value="name">名称</option>
+            <option value="version">版本</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="grid" class="grid"></div>
+
+      <div id="tokenPanel" class="token-panel hidden">
+        <div class="token-card">
+          <div class="token-head">
+            <h3>GitHub Token（可选）</h3>
+            <button id="closeTokenBtn" class="icon-btn" type="button" aria-label="关闭">×</button>
+          </div>
+          <p>只保存在本机浏览器，不会上传。用于提高 GitHub API 配额或读取私有仓库。</p>
+          <input id="tokenInput" type="password" placeholder="ghp_... 或 github_pat_..." autocomplete="off" />
+          <div class="token-actions">
+            <button id="saveTokenBtn" class="primary-btn" type="button">保存并刷新</button>
+            <button id="clearTokenBtn" class="ghost-btn" type="button">清除</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast"></div>
+    </main>
+  </div>
+
+  <script src="../shared/config.js"></script>
+  <script src="../shared/store-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

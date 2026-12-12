@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#3b6ef5" />
+  <title>软件商店 · 手机版</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="header-row">
+        <div class="brand">
+          <div class="brand-mark">软</div>
+          <div>
+            <h1>软件商店</h1>
+            <p>H-ZHOWEI · 手机版</p>
+          </div>
+        </div>
+        <button id="refreshBtn" class="round-btn" type="button" aria-label="刷新">↻</button>
+      </div>
+      <div class="platform-note">仅显示手机 APP · 电脑软件已自动过滤</div>
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" type="search" placeholder="搜索 APP 名称、简介或标签" autocomplete="off" />
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="status-row">
+        <span id="statusText">准备同步…</span>
+        <span id="resultCount"></span>
+      </div>
+      <div id="categoryList" class="category-list"></div>
+      <div id="list" class="list"></div>
+    </div>
+
+    <nav class="bottom-nav">
+      <button id="navApps" class="nav-btn active" type="button"><span>◫</span>软件</button>
+      <button id="navRefresh" class="nav-btn" type="button"><span>↻</span>刷新</button>
+      <button id="navToken" class="nav-btn" type="button"><span>⚙</span>设置</button>
+    </nav>
+  </div>
+
+  <div id="tokenPanel" class="sheet hidden">
+    <div class="sheet-card">
+      <div class="sheet-handle"></div>
+      <h3>GitHub Token（可选）</h3>
+      <p>只保存在本机浏览器，不会上传。用于提高 GitHub API 配额。</p>
+      <input id="tokenInput" type="password" placeholder="ghp_... 或 github_pat_..." autocomplete="off" />
+      <div class="sheet-actions">
+        <button id="saveTokenBtn" class="primary-btn" type="button">保存并刷新</button>
+        <button id="clearTokenBtn" class="ghost-btn" type="button">清除</button>
+        <button id="closeTokenBtn" class="ghost-btn" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="../shared/config.js"></script>
+  <script src="../shared/store-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

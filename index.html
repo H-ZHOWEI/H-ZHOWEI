@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>H-ZHOWEI 软件商店</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: #f5f7fb; color: #1b2333;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      display: flex; align-items: center; justify-content: center; padding: 24px;
+    }
+    .wrap { width: 100%; max-width: 720px; text-align: center; }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    .sub { color: #6b7688; font-size: 14px; margin: 0 0 32px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    a.card {
+      background: #fff; border: 1px solid #e6eaf2; border-radius: 18px; padding: 30px 24px;
+      text-decoration: none; color: inherit; box-shadow: 0 10px 30px rgba(31,45,80,.06);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    a.card:hover { transform: translateY(-3px); box-shadow: 0 16px 38px rgba(31,45,80,.11); }
+    .icon { width: 54px; height: 54px; border-radius: 15px; margin: 0 auto 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #fff; }
+    .pc { background: linear-gradient(135deg, #4f7cff, #7c5cfc); }
+    .mobile { background: linear-gradient(135deg, #00a985, #0ea5e9); }
+    h2 { margin: 0 0 8px; font-size: 18px; }
+    p { margin: 0; color: #6b7688; font-size: 13px; line-height: 1.6; }
+    .foot { margin-top: 26px; color: #9aa4b4; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>H-ZHOWEI 软件商店</h1>
+    <p class="sub">每次打开自动从 GitHub 同步 · 电脑与手机软件严格分开</p>
+    <div class="cards">
+      <a class="card" href="./pc/index.html">
+        <div class="icon pc">💻</div>
+        <h2>电脑端商店</h2>
+        <p>只展示 Windows 电脑软件，可下载 exe / msi 安装包。</p>
+      </a>
+      <a class="card" href="./mobile/index.html">
+        <div class="icon mobile">📱</div>
+        <h2>手机版商店</h2>
+        <p>只展示手机 APP，可下载 apk / ipa 安装包。</p>
+      </a>
+    </div>
+    <div class="foot">在软件仓库根目录放置 store.json，即可自动上架到对应商店</div>
+  </div>
+</body>
+</html>
