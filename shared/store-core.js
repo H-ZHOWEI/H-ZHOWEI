@@ -328,13 +328,15 @@
               item: item,
               release: release,
               download: resolveDownload(item, platform, release),
-              version: item.version || (release && release.tag) || ''
+              version: (release && release.tag) || item.version || '',
+              displayUpdated: (release && release.published_at) || item.pushed_at || item.updated_at
             };
           }).map(function (entry) {
             return Object.assign({}, entry.item, {
               release: entry.release,
               download: entry.download,
-              displayVersion: entry.version
+              displayVersion: entry.version,
+              displayUpdated: entry.displayUpdated
             });
           });
           return {

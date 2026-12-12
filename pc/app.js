@@ -265,7 +265,7 @@
       ? (item.download.source + (item.download.size ? ' · ' + Core.formatSize(item.download.size) : ''))
       : '未找到适配电脑的下载包';
     var time = document.createElement('span');
-    time.textContent = Core.relativeTime(item.updated_at);
+    time.textContent = Core.relativeTime(item.displayUpdated || item.updated_at);
     line.appendChild(source);
     line.appendChild(time);
 
