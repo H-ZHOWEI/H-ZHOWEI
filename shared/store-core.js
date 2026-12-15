@@ -210,9 +210,9 @@
   function fetchRelease(repoName, options) {
     options = options || {};
     var key = CACHE_PREFIX + 'release:' + USER + ':' + repoName;
-    var ttl = (C.releaseCacheMinutes || 5) * 60 * 1000;
+    var ttl = (C.releaseCacheMinutes || 30) * 60 * 1000;
     if (!options.force) {
-      var cached = readCache(key, ttl, 'session');
+      var cached = readCache(key, ttl, 'local') || readCache(key, ttl, 'session');
       if (cached) return Promise.resolve(cached);
     }
     var url = API + '/repos/' + encodeURIComponent(USER) + '/' + encodeURIComponent(repoName) + '/releases/latest';
@@ -231,7 +231,7 @@
           };
         })
       };
-      writeCache(key, out, 'session');
+      writeCache(key, out, 'local');
       return out;
     }).catch(function (e) {
       if (e && e.status === 404) {
@@ -240,6 +240,78 @@
         return empty;
       }
       return null;
+    });
+  }
+
+  // 从软件仓库自带的版本文件读取真实版本号与发布日期。
+  // 数据源（按优先级）：version.json.pub_date > latest.json changelog 日期 > dist/ 最后提交时间
+  // 版本号：version.json.version > latest.json.version > VERSION 文本文件
+  function firstDateIn(text) {
+    var m = String(text || '').match(/20\d{2}-\d{1,2}-\d{1,2}/);
+    return m ? m[0] : '';
+  }
+
+  function fetchMeta(repoName, branch, fallbackDate, options) {
+    options = options || {};
+    branch = branch || 'main';
+    var key = CACHE_PREFIX + 'meta:' + USER + ':' + repoName;
+    var ttl = (C.metaCacheMinutes || 30) * 60 * 1000;
+    if (!options.force) {
+      var cached = readCache(key, ttl, 'local') || readCache(key, ttl, 'session');
+      if (cached) return Promise.resolve(cached);
+    }
+    var stamp = '?t=' + now();
+    var base = RAW + '/' + USER + '/' + repoName + '/' + branch + '/';
+    function readFile(name) {
+      return fetchText(base + name + stamp).catch(function () { return ''; });
+    }
+    return Promise.all([
+      readFile('version.json'),
+      readFile('latest.json'),
+      readFile('VERSION')
+    ]).then(function (files) {
+      var version = '';
+      var date = '';
+      var source = '';
+      if (files[0]) {
+        try {
+          var vj = JSON.parse(files[0]);
+          version = String(vj.version || '').trim();
+          date = String(vj.pub_date || vj.published_at || vj.date || '').trim();
+          if (version || date) source = 'version.json';
+        } catch (e) { /* ignore */ }
+      }
+      if (!date && files[1]) {
+        try {
+          var lj = JSON.parse(files[1]);
+          if (!version) version = String(lj.version || '').trim();
+          date = firstDateIn(lj.changelog || lj.pub_date || lj.date || '');
+          if (version || date) source = 'latest.json';
+        } catch (e) { /* ignore */ }
+      }
+      if (!version && files[2]) {
+        version = String(files[2]).trim().split('\n')[0].trim();
+        if (version) source = source || 'VERSION';
+      }
+      var meta = { version: version, date: date, source: source };
+      function save(m) { writeCache(key, m, 'local'); return m; }
+      if (date) return save(meta);
+      // 配置里已有真实发布日期时直接采用，避免额外的 API 请求（节省访客限流额度）
+      if (fallbackDate) {
+        meta.date = String(fallbackDate);
+        meta.source = source || '配置';
+        return save(meta);
+      }
+      // 都没有时，退回 dist/ 目录最后一次提交时间（真实打包发版日）
+      var url = API + '/repos/' + encodeURIComponent(USER) + '/' + encodeURIComponent(repoName) +
+        '/commits?path=dist&per_page=1';
+      return fetchJson(url).then(function (list) {
+        if (Array.isArray(list) && list.length && list[0].commit) {
+          meta.date = list[0].commit.committer.date;
+          meta.source = source || 'dist 提交';
+        }
+        return save(meta);
+      }).catch(function () { return save(meta); });
     });
   }
 
@@ -321,23 +393,34 @@
         var items = all.filter(function (c) { return supports(c, platform); });
         if (options.onProgress) options.onProgress({ step: '正在读取版本信息', done: 0, total: items.length });
         return mapLimit(items, 4, function (item) {
-          return fetchRelease(item.repoName, { force: options.force });
-        }).then(function (releases) {
+          return Promise.all([
+            fetchRelease(item.repoName, { force: options.force }),
+            fetchMeta(item.repoName, item.branch, item.releaseDate, { force: options.force })
+          ]).then(function (pair) {
+            return { release: pair[0] || null, meta: pair[1] || null };
+          });
+        }).then(function (infos) {
           var result = items.map(function (item, i) {
-            var release = releases[i] || null;
+            var release = infos[i] && infos[i].release;
+            var meta = infos[i] && infos[i].meta;
+            var relDate = (release && release.published_at) || '';
+            var metaDate = (meta && meta.date) || '';
             return {
               item: item,
               release: release,
               download: resolveDownload(item, platform, release),
-              version: (release && release.tag) || item.version || '',
-              displayUpdated: (release && release.published_at) || item.releaseDate || item.pushed_at || item.updated_at
+              version: (release && release.tag) || (meta && meta.version) || item.version || '',
+              // 真实日期优先：Release 发布 > 版本文件日期 > dist 提交 > 配置日期 > 仓库时间
+              displayUpdated: relDate || metaDate || item.releaseDate || item.pushed_at || item.updated_at,
+              dateSource: relDate ? 'Release' : (meta && meta.source) || (item.releaseDate ? '配置' : '仓库')
             };
           }).map(function (entry) {
             return Object.assign({}, entry.item, {
               release: entry.release,
               download: entry.download,
               displayVersion: entry.version,
-              displayUpdated: entry.displayUpdated
+              displayUpdated: entry.displayUpdated,
+              dateSource: entry.dateSource
             });
           });
           return {
@@ -391,6 +474,7 @@
     listRepos: listRepos,
     fetchConfig: fetchConfig,
     fetchRelease: fetchRelease,
+    fetchMeta: fetchMeta,
     resolveDownload: resolveDownload,
     fallbackUrl: fallbackUrl,
     supports: supports,
