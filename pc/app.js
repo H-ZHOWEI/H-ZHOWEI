@@ -144,7 +144,13 @@
     list.sort(function (a, b) {
       if (state.sort === 'name') return a.name.localeCompare(b.name, 'zh-CN');
       if (state.sort === 'version') return -compareVersion(a.displayVersion, b.displayVersion);
-      return new Date(b.updated_at || 0) - new Date(a.updated_at || 0);
+      // 「最近更新」按卡片实际显示的真实发版日排序，而不是仓库 updated_at
+      // displayUpdated 可能是 '2026-12-14' 或 '2026-12-14T09:33:53Z'，Date 都能解析
+      var ta = new Date(a.displayUpdated || a.updated_at || 0).getTime();
+      var tb = new Date(b.displayUpdated || b.updated_at || 0).getTime();
+      if (isNaN(ta)) ta = 0;
+      if (isNaN(tb)) tb = 0;
+      return tb - ta;
     });
     return list;
   }

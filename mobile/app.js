@@ -100,7 +100,12 @@
         .concat(item.tags || []).join(' ').toLowerCase();
       return inCategory && (!q || haystack.indexOf(q) >= 0);
     }).sort(function (a, b) {
-      return new Date(b.updated_at || 0) - new Date(a.updated_at || 0);
+      // 按卡片显示的真实发版日排序，与「最近更新」口径一致
+      var ta = new Date(a.displayUpdated || a.updated_at || 0).getTime();
+      var tb = new Date(b.displayUpdated || b.updated_at || 0).getTime();
+      if (isNaN(ta)) ta = 0;
+      if (isNaN(tb)) tb = 0;
+      return tb - ta;
     });
   }
 
