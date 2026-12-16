@@ -267,16 +267,9 @@
     var line = document.createElement('div');
     line.className = 'meta-line';
     var source = document.createElement('span');
-    if (item.download) {
-      var parts = [item.download.source];
-      if (item.download.size) parts.push(Core.formatSize(item.download.size));
-      parts.push(item.download.hasStats
-        ? '下载 ' + Core.formatDownloads(item.download.downloads)
-        : '暂无统计');
-      source.textContent = parts.join(' · ');
-    } else {
-      source.textContent = '未找到适配电脑的下载包';
-    }
+    source.textContent = item.download
+      ? (item.download.source + (item.download.size ? ' · ' + Core.formatSize(item.download.size) : ''))
+      : '未找到适配电脑的下载包';
     var time = document.createElement('span');
     time.textContent = Core.relativeTime(item.displayUpdated || item.updated_at);
     line.appendChild(source);

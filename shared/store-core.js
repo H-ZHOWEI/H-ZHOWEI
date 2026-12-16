@@ -226,8 +226,7 @@
           return {
             name: String(a.name || ''),
             url: String(a.browser_download_url || ''),
-            size: Number(a.size || 0),
-            downloads: Number(a.download_count || 0)
+            size: Number(a.size || 0)
           };
         })
       };
@@ -349,10 +348,7 @@
         url: asset.url,
         name: asset.name,
         size: asset.size || 0,
-        source: 'GitHub Release',
-        // GitHub 官方统计的该安装包下载次数（仅 Release 资产有，dist 直链无此数据）
-        downloads: Number(asset.downloads || 0),
-        hasStats: true
+        source: 'GitHub Release'
       };
     }
     var fb = fallbackUrl(cfg, platform);
@@ -361,9 +357,7 @@
         url: fb,
         name: fb.split('/').pop(),
         size: 0,
-        source: '仓库文件',
-        downloads: 0,
-        hasStats: false
+        source: '仓库文件'
       };
     }
     return null;
@@ -450,13 +444,6 @@
     return n.toFixed(i >= 2 ? 1 : 0) + ' ' + units[i];
   }
 
-  function formatDownloads(n) {
-    n = Number(n) || 0;
-    if (n >= 10000) return (n / 10000).toFixed(1).replace(/\.0$/, '') + '万次';
-    if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + '千次';
-    return n + '次';
-  }
-
   function relativeTime(iso) {
     if (!iso) return '';
     var d = new Date(iso);
@@ -494,7 +481,6 @@
     setToken: setToken,
     clearCaches: clearCaches,
     formatSize: formatSize,
-    formatDownloads: formatDownloads,
     relativeTime: relativeTime,
     colorFrom: colorFrom,
     githubUser: USER
